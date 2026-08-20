@@ -1,0 +1,52 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Text;
+using System.Linq;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+using DevExpress.XtraEditors;
+using ComLib;
+using System.Net;
+using System.IO;
+using DevExpress.XtraReports.UI;
+using DevExpress.XtraGrid.Views.Grid;
+
+
+
+
+
+
+namespace AccAdm.form.EquipMgt
+{
+    public partial class EQ002F00 : DevExpress.XtraEditors.XtraForm
+    {
+        public EQ002F00()
+        {
+            InitializeComponent();
+        }
+
+        private void EQ002F00_Load(object sender, EventArgs e)
+        {
+            timerClock.Interval = 1000;   // 1초마다 갱신
+            timerClock.Start();
+
+            SetDateTime();
+        }
+
+        private void timerClock_Tick(object sender, EventArgs e)
+        {
+            SetDateTime();
+        }
+
+        private void SetDateTime()
+        {
+            DateTime now = DateTime.Now;
+
+            lblDate.Text = now.ToString("yyyy-MM-dd");
+            lblTime.Text = now.ToString("HH:mm:ss");
+        }
+    }
+}
